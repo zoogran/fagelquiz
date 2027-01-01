@@ -22,10 +22,14 @@ dialog{max-width:min(660px,92vw);border:1px solid var(--line);border-radius:16px
 .select-field select{font:inherit;font-weight:550;min-height:48px;width:100%;padding:10px 12px;border:1px solid #cdd9ce;background:white;color:var(--ink);border-radius:11px}
 .select-field select:focus-visible{outline:3px solid #d5a333;outline-offset:3px}
 .home-actions .primary{margin-top:3px}
+
+.brand-nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.blog-link{color:#d4e5d8;font-size:12px;line-height:1.35;letter-spacing:.07em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+.blog-link:hover{color:white}
 </style>
 </head>
 <body>
-<header><div class="header-inner"><button class="brand" id="homeButton" aria-label="Till startsidan"><small>Granbomsbiologi</small>Fågelquiz</button><span class="version">68 arter · <span id="imageCount">68</span> bilder</span></div></header>
+<header><div class="header-inner"><div class="brand-nav"><a class="blog-link" id="blogLink" href="https://granbomsbiologi.blogspot.com/" aria-label="Tillbaka till bloggen Granbomsbiologi">← Granbomsbiologi</a><button class="brand" id="homeButton" aria-label="Till quizets startsida">Fågelquiz</button></div><span class="version">68 arter · <span id="imageCount">68</span> bilder</span></div></header>
 <main>
 <section id="home" class="card home" aria-labelledby="home-title">
   <div class="intro">
@@ -230,7 +234,7 @@ $("groupSelect").onchange=updateLengths;
 $("roundLength").onchange=()=>{preferredLength=$("roundLength").value;updateStart()};
 updateLengths();
 $("startAll").onclick=()=>start(shuffle(selectedPool()).slice(0,roundSize()));
-$("nextButton").onclick=next;$("homeButton").onclick=goHome;$("quit").onclick=goHome;$("returnHome").onclick=()=>show("home");$("playAgain").onclick=()=>start(baseRound);$("repeatWrong").onclick=()=>start(answers.filter(a=>a.outcome!=="first").map(a=>a.s));
+$("nextButton").onclick=next;$("homeButton").onclick=goHome;$("blogLink").onclick=e=>{if(screen==="quiz"&&(answers.length>0||firstWrong!==null)&&!window.confirm("Avsluta den pågående omgången och gå tillbaka till bloggen?"))e.preventDefault()};$("quit").onclick=goHome;$("returnHome").onclick=()=>show("home");$("playAgain").onclick=()=>start(baseRound);$("repeatWrong").onclick=()=>start(answers.filter(a=>a.outcome!=="first").map(a=>a.s));
 document.addEventListener("keydown",ev=>{if(screen!=="quiz"||ev.ctrlKey||ev.altKey||ev.metaKey||$("creditsDialog").open)return;if(!locked&&/^[1-4]$/.test(ev.key)){ev.preventDefault();$("answers").children[Number(ev.key)-1].click()}});
 $("imageCount").textContent=species.reduce((n,s)=>n+1+s.variants.length,0);
 const hero=species.find(s=>s.id==="tofsvipa");$("heroImage").src=hero.photo;credit(hero,$("heroCredit"));
